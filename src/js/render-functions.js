@@ -14,7 +14,7 @@ export function createGallery(images) {
     const markup = images.map(({webformatURL, largeImageURL, tags, likes, views, comments, downloads}) => {
         return `
                 <li class='list-item'>
-                    <a class='glightbox' href="${largeImageURL}">
+                    <a class='glightbox' href="${largeImageURL}" data-description="${tags}">
                         <img class='list-image' src="${webformatURL}" alt="${tags}">
                         <div class='text-container'>
                             <p class='list-label'>
