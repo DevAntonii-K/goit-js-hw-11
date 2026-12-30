@@ -25,9 +25,7 @@ function submitFn(e) {
     getImagesByQuery(inputValue)
         .then((data) => {
             console.log(data);
-            
             if (data.hits.length === 0) {
-                hideLoader();
                 iziToast.show({
                     message: 'Sorry, there are no images matching your search query. Please try again!',
                     messageSize: '16px',
@@ -37,12 +35,11 @@ function submitFn(e) {
                 return;
             }
             createGallery(data.hits);
-            hideLoader();
         })
         .catch((error) => {
             console.log(error);
             iziToast.error({
-                title: error,
+                title: 'Sorry, there was an error. Try again later',
             })
         })
         .finally(() => {
